@@ -1,0 +1,35 @@
+    Checking timesheet v0.1.0 (<dir>)
+warning: length comparison to zero
+ --> src\main.rs:1:33
+  |
+1 | fn main() { let v = vec![1]; if v.len() == 0 { println!("e"); } let x: Option<i32> = None; x.unwrap(); }
+  |                                 ^^^^^^^^^^^^ help: using `is_empty` is clearer and more explicit: `v.is_empty()`
+  |
+  = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#len_zero
+  = note: `#[warn(clippy::len_zero)]` on by default
+
+warning: used `unwrap()` on `None` value
+ --> src\main.rs:1:92
+  |
+1 | fn main() { let v = vec![1]; if v.len() == 0 { println!("e"); } let x: Option<i32> = None; x.unwrap(); }
+  |                                                                                            ^^^^^^^^^^
+  |
+help: remove the `None` and `unwrap()`
+ --> src\main.rs:1:86
+  |
+1 | fn main() { let v = vec![1]; if v.len() == 0 { println!("e"); } let x: Option<i32> = None; x.unwrap(); }
+  |                                                                                      ^^^^
+  = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#unnecessary_literal_unwrap
+  = note: `#[warn(clippy::unnecessary_literal_unwrap)]` on by default
+
+warning: useless use of `vec!`
+ --> src\main.rs:1:21
+  |
+1 | fn main() { let v = vec![1]; if v.len() == 0 { println!("e"); } let x: Option<i32> = None; x.unwrap(); }
+  |                     ^^^^^^^ help: you can use an array directly: `[1]`
+  |
+  = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#useless_vec
+  = note: `#[warn(clippy::useless_vec)]` on by default
+
+warning: `timesheet` (bin "timesheet") generated 3 warnings (run `cargo clippy --fix --bin "timesheet" -p timesheet -- ` to apply 2 suggestions)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.18s

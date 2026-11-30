@@ -1,0 +1,260 @@
+{
+ "logs": "samples\\logs",
+ "nodes": [
+  {
+   "node": "parse",
+   "kind": "code",
+   "sec": 0.07,
+   "note": "7231줄, 못 읽은 줄 0",
+   "unparsed": []
+  },
+  {
+   "node": "impact",
+   "kind": "code",
+   "sec": 0.0,
+   "note": "실패 229 / 고유 idem 138 / 23:09:48~23:31:13 KST"
+  },
+  {
+   "node": "candidates",
+   "kind": "code",
+   "sec": 0.05,
+   "note": "후보 14개"
+  },
+  {
+   "node": "hypothesize",
+   "kind": "model",
+   "sec": 21.07,
+   "cost_usd": 0.1076038,
+   "turns": 1
+  },
+  {
+   "node": "check_hypothesis",
+   "kind": "code",
+   "sec": 0.0,
+   "errors": [],
+   "note": "걸린 것 0"
+  },
+  {
+   "node": "timeline",
+   "kind": "code",
+   "sec": 0.0,
+   "note": "13행"
+  },
+  {
+   "node": "write",
+   "kind": "model",
+   "sec": 36.71,
+   "cost_usd": 0.16905579999999998,
+   "turns": 1
+  },
+  {
+   "node": "verify",
+   "kind": "code",
+   "sec": 0.03,
+   "errors": [],
+   "note": "걸린 것 0"
+  },
+  {
+   "node": "approval",
+   "kind": "human",
+   "sec": 0.0,
+   "note": "승인 대기 → python graph.py approve out\\20261111-131845"
+  }
+ ],
+ "impact": {
+  "failed": 229,
+  "unique_idem": 138,
+  "start": "2026-11-05 14:09:48.943000+00:00",
+  "end": "2026-11-05 14:31:13.397000+00:00",
+  "outside": 1
+ },
+ "candidates": [
+  {
+   "id": "C1",
+   "svc": "order-api",
+   "kind": "change",
+   "count": 1,
+   "first_kst": "22:00:00",
+   "last_kst": "22:00:00",
+   "new_in_window": null,
+   "line": "2026-11-05 22:00:00,003 INFO  [main] log rotated (service=order-api version=4.2.1 timezone=Asia/Seoul)"
+  },
+  {
+   "id": "C2",
+   "svc": "payment-worker",
+   "kind": "change",
+   "count": 1,
+   "first_kst": "22:00:02",
+   "last_kst": "22:00:02",
+   "new_in_window": null,
+   "line": "{\"ts\": \"2026-11-05T13:00:02.118+00:00\", \"level\": \"info\", \"svc\": \"payment-worker\", \"msg\": \"config loaded\", \"version\": \"v2.13.2\", \"db_pool_max\": 50}"
+  },
+  {
+   "id": "C3",
+   "svc": "order-api",
+   "kind": "warn",
+   "count": 29,
+   "first_kst": "23:05:21",
+   "last_kst": "23:19:31",
+   "new_in_window": true,
+   "line": "2026-11-05 23:05:21,012 WARN  [batch-1] slow query 3569ms: UPDATE coupons SET synced_at=? WHERE id BETWEEN ? AND ?"
+  },
+  {
+   "id": "C4",
+   "svc": "payment-worker",
+   "kind": "change",
+   "count": 1,
+   "first_kst": "23:08:17",
+   "last_kst": "23:08:17",
+   "new_in_window": null,
+   "line": "{\"ts\": \"2026-11-05T14:08:17.204+00:00\", \"level\": \"info\", \"svc\": \"payment-worker\", \"msg\": \"deploy started\", \"version\": \"v2.14.0\", \"by\": \"ci\"}"
+  },
+  {
+   "id": "C5",
+   "svc": "payment-worker",
+   "kind": "change",
+   "count": 1,
+   "first_kst": "23:08:31",
+   "last_kst": "23:08:31",
+   "new_in_window": null,
+   "line": "{\"ts\": \"2026-11-05T14:08:31.204+00:00\", \"level\": \"info\", \"svc\": \"payment-worker\", \"msg\": \"deploy finished\", \"version\": \"v2.14.0\"}"
+  },
+  {
+   "id": "C6",
+   "svc": "payment-worker",
+   "kind": "change",
+   "count": 1,
+   "first_kst": "23:08:31",
+   "last_kst": "23:08:31",
+   "new_in_window": null,
+   "line": "{\"ts\": \"2026-11-05T14:08:31.844+00:00\", \"level\": \"info\", \"svc\": \"payment-worker\", \"msg\": \"config loaded\", \"version\": \"v2.14.0\", \"db_pool_max\": 5}"
+  },
+  {
+   "id": "C7",
+   "svc": "payment-worker",
+   "kind": "warn",
+   "count": 48,
+   "first_kst": "23:09:40",
+   "last_kst": "23:30:39",
+   "new_in_window": true,
+   "line": "{\"ts\": \"2026-11-05T14:09:40.000+00:00\", \"level\": \"warn\", \"svc\": \"payment-worker\", \"msg\": \"db pool exhausted\", \"in_use\": 5, \"max\": 5, \"waiting\": 23}"
+  },
+  {
+   "id": "C8",
+   "svc": "payment-worker",
+   "kind": "error",
+   "count": 247,
+   "first_kst": "23:09:48",
+   "last_kst": "23:31:12",
+   "new_in_window": true,
+   "line": "{\"ts\": \"2026-11-05T14:09:48.434+00:00\", \"level\": \"error\", \"svc\": \"payment-worker\", \"msg\": \"acquire connection timeout after 2500ms\", \"payment_id\": \"P-770537\", \"waiting\": 21}"
+  },
+  {
+   "id": "C9",
+   "svc": "order-api",
+   "kind": "error",
+   "count": 229,
+   "first_kst": "23:09:48",
+   "last_kst": "23:31:13",
+   "new_in_window": true,
+   "line": "2026-11-05 23:09:48,932 ERROR [http-17] req=r5522591 payment call failed: timeout after 3000ms (payment-worker)"
+  },
+  {
+   "id": "C10",
+   "svc": "gateway",
+   "kind": "error",
+   "count": 229,
+   "first_kst": "23:09:48",
+   "last_kst": "23:31:13",
+   "new_in_window": false,
+   "line": "2026-11-05T14:09:48.943Z gw POST /api/orders 503 3021ms req=r5522591 idem=ik-58537"
+  },
+  {
+   "id": "C11",
+   "svc": "gateway",
+   "kind": "error",
+   "count": 18,
+   "first_kst": "23:09:55",
+   "last_kst": "23:30:51",
+   "new_in_window": false,
+   "line": "2026-11-05T14:09:55.781Z gw GET /api/payments/status 503 2528ms req=r8f1fcef idem=-"
+  },
+  {
+   "id": "C12",
+   "svc": "payment-worker",
+   "kind": "change",
+   "count": 1,
+   "first_kst": "23:30:12",
+   "last_kst": "23:30:12",
+   "new_in_window": null,
+   "line": "{\"ts\": \"2026-11-05T14:30:12.880+00:00\", \"level\": \"info\", \"svc\": \"payment-worker\", \"msg\": \"rollback requested\", \"target\": \"v2.13.2\", \"by\": \"oncall\"}"
+  },
+  {
+   "id": "C13",
+   "svc": "payment-worker",
+   "kind": "change",
+   "count": 1,
+   "first_kst": "23:31:02",
+   "last_kst": "23:31:02",
+   "new_in_window": null,
+   "line": "{\"ts\": \"2026-11-05T14:31:02.551+00:00\", \"level\": \"info\", \"svc\": \"payment-worker\", \"msg\": \"deploy finished\", \"version\": \"v2.13.2\"}"
+  },
+  {
+   "id": "C14",
+   "svc": "payment-worker",
+   "kind": "change",
+   "count": 1,
+   "first_kst": "23:31:03",
+   "last_kst": "23:31:03",
+   "new_in_window": null,
+   "line": "{\"ts\": \"2026-11-05T14:31:03.151+00:00\", \"level\": \"info\", \"svc\": \"payment-worker\", \"msg\": \"config loaded\", \"version\": \"v2.13.2\", \"db_pool_max\": 50}"
+  }
+ ],
+ "hypothesis": {
+  "cause": "payment-worker v2.14.0 배포(23:08:31) 때 함께 올라간 설정에서 db_pool_max 가 50에서 5로 줄어든 것이 가장 유력한 원인이다. 시간 순서와 롤백 뒤 회복이 이 추정을 뒷받침하지만, 5라는 값이 의도된 변경이었는지는 후보만으로 알 수 없다.",
+  "chain": "v2.14.0 배포로 db_pool_max=5가 적용되고(23:08:31), 약 70초 뒤 DB 풀이 바닥난다(in_use 5/5, 대기 20여 건, 23:09:40). 그러면 payment-worker 의 커넥션 획득이 2500ms 에서 타임아웃 나고, order-api 의 결제 호출은 3000ms 에서 타임아웃 나며, gateway 가 POST /api/orders 에 503을 돌려준다(23:09:48~23:31:13). 23:31:03에 v2.13.2로 롤백되어 pool 50이 돌아온 뒤 마지막 에러는 23:31:13이고, 이후 에러는 그친다.",
+  "evidence": [
+   "C4",
+   "C5",
+   "C6",
+   "C7",
+   "C8",
+   "C9",
+   "C10",
+   "C11",
+   "C12",
+   "C13",
+   "C14",
+   "C2"
+  ],
+  "ruled_out": [
+   {
+    "id": "C1",
+    "why": "22:00 order-api 로그 회전일 뿐 설정·버전 변화가 없고, 장애 시작보다 1시간 넘게 앞선다."
+   },
+   {
+    "id": "C2",
+    "why": "22:00 시점 설정(v2.13.2, db_pool_max=50)으로 정상 상태의 기준값이다. 장애를 일으킨 것은 아니고 50에서 5로 줄었다는 비교 근거로만 쓴다."
+   },
+   {
+    "id": "C3",
+    "why": "order-api 배치의 coupons 테이블 slow query다. 장애 4분 전(23:05:21)에 시작해 23:19:31에 끝났는데 에러는 23:31까지 이어졌으므로, 장애 구간과 시간이 맞지 않는다. 에러 모양도 payment-worker 풀 고갈과 이어지지 않는다. 다만 부하 기여를 완전히 배제할 근거는 후보에 없다."
+   },
+   {
+    "id": "C9",
+    "why": "원인이 아니라 결과다. order-api 가 payment-worker 응답을 3000ms 동안 기다리다 타임아웃 난 것이다. 건수 229가 impact.failed 와 같다."
+   },
+   {
+    "id": "C10",
+    "why": "원인이 아니라 최종 증상이다. gateway 503은 order-api 실패를 그대로 전달한 것이다(같은 req=r5522591, 건수 229)."
+   },
+   {
+    "id": "C11",
+    "why": "원인이 아니라 같은 풀 고갈의 다른 증상이다. 응답 시간 약 2528ms가 2500ms 획득 타임아웃과 맞고, C8 의 247건은 C9 의 229건과 C11 의 18건을 더한 수와 같다."
+   }
+  ]
+ },
+ "status": "승인 대기",
+ "total_sec": 57.93,
+ "total_cost_usd": 0.2767
+}

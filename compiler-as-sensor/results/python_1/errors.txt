@@ -1,0 +1,85 @@
+### [test 1] $ cd "<scratch>/runs09/python_1" && PYTHONUTF8=1 python -m unittest -v 2>&1 | tail -30
+test_empty_break_field (test_timesheet.TimesheetTest.test_empty_break_field) ... ok
+
+test_example_daily (test_timesheet.TimesheetTest.test_example_daily) ... ok
+
+test_example_summary (test_timesheet.TimesheetTest.test_example_summary) ... ok
+
+test_filters (test_timesheet.TimesheetTest.test_filters) ... ok
+
+test_header_only_on_first_line (test_timesheet.TimesheetTest.test_header_only_on_first_line) ... ok
+
+test_invalid_fields (test_timesheet.TimesheetTest.test_invalid_fields) ... ok
+
+test_overlap_rules (test_timesheet.TimesheetTest.test_overlap_rules) ... ok
+
+test_overtime_and_pay (test_timesheet.TimesheetTest.test_overtime_and_pay) ... ok
+
+test_rates_errors (test_timesheet.TimesheetTest.test_rates_errors) ... ERROR
+
+test_rejected_line_not_used_for_overlap (test_timesheet.TimesheetTest.test_rejected_line_not_used_for_overlap) ... ok
+
+test_sort_order (test_timesheet.TimesheetTest.test_sort_order) ... ok
+
+test_summary_without_rates (test_timesheet.TimesheetTest.test_summary_without_rates) ... ok
+
+test_usage_errors (test_timesheet.TimesheetTest.test_usage_errors) ... ok
+
+
+
+======================================================================
+
+ERROR: test_rates_errors (test_timesheet.TimesheetTest.test_rates_errors)
+
+----------------------------------------------------------------------
+
+Traceback (most recent call last):
+
+  File "<scratch>\runs09\python_1\test_timesheet.py", line 164, in test_rates_errors
+
+    self.assertEqual(sorted(err.splitlines()[i].split(":")[0] for i in range(6)),
+
+                     ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+  File "<scratch>\runs09\python_1\test_timesheet.py", line 164, in <genexpr>
+
+    self.assertEqual(sorted(err.splitlines()[i].split(":")[0] for i in range(6)),
+
+                            ~~~~~~~~~~~~~~~~^^^
+
+IndexError: list index out of range
+
+
+
+----------------------------------------------------------------------
+
+Ran 14 tests in 2.145s
+
+
+
+FAILED (errors=1)
+Shell cwd was reset to <scratch>\runs09\python_1
+
+### [test 1] $ cd "<scratch>/runs09/python_1" && PYTHONUTF8=1 python -m unittest 2>&1 | tail -3
+Ran 14 tests in 1.948s
+
+
+
+FAILED (failures=1)
+Shell cwd was reset to <scratch>\runs09\python_1
+
+### [test 1] $ cd "<scratch>/runs09/python_1" && PYTHONUTF8=1 python -m unittest 2>&1 | grep -A12 FAIL: 
+FAIL: test_rates_errors (test_timesheet.TimesheetTest.test_rates_errors)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<scratch>\runs09\python_1\test_timesheet.py", line 168, in test_rates_errors
+    self.assertEqual(out, "A\t1:00\t0:00\t1\n*\t1:00\t0:00\t1\n")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'A\t1:00\t0:00\t100\n*\t1:00\t0:00\t100\n' != 'A\t1:00\t0:00\t1\n*\t1:00\t0:00\t1\n'
+- A	1:00	0:00	100
+?  	    	    	 --
++ A	1:00	0:00	1
+- *	1:00	0:00	100
+?  	    	    	 --
++ *	1:00	0:00	1
+Shell cwd was reset to <scratch>\runs09\python_1

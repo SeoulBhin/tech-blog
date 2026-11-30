@@ -1,0 +1,445 @@
+{
+ "01_spec_example": {
+  "stdout": "Kim\t2026-03-02\t8:00\nKim\t2026-03-03\t3:30\nKim\ttotal\t11:30\nLee\t2026-03-02\t4:00\nLee\ttotal\t4:00\n",
+  "exit": 1,
+  "err_lines": [
+   5,
+   6
+  ],
+  "rate_err_lines": []
+ },
+ "02_empty_file": {
+  "stdout": "",
+  "exit": 0,
+  "err_lines": [],
+  "rate_err_lines": []
+ },
+ "03_only_header_comments_blank": {
+  "stdout": "",
+  "exit": 0,
+  "err_lines": [],
+  "rate_err_lines": []
+ },
+ "04_header_not_first_line": {
+  "stdout": "Kim\t2026-03-02\t1:00\nKim\ttotal\t1:00\n",
+  "exit": 1,
+  "err_lines": [
+   2
+  ],
+  "rate_err_lines": []
+ },
+ "05_crlf": {
+  "stdout": "Kim\t2026-03-02\t8:00\nKim\t2026-03-03\t0:45\nKim\ttotal\t8:45\n",
+  "exit": 1,
+  "err_lines": [
+   4
+  ],
+  "rate_err_lines": []
+ },
+ "06_header_with_leading_space": {
+  "stdout": "Kim\t2026-03-02\t1:15\nKim\ttotal\t1:15\n",
+  "exit": 0,
+  "err_lines": [],
+  "rate_err_lines": []
+ },
+ "07_no_trailing_newline": {
+  "stdout": "Kim\t2026-03-02\t2:01\nKim\ttotal\t2:01\n",
+  "exit": 0,
+  "err_lines": [],
+  "rate_err_lines": []
+ },
+ "08_tabs_and_spaces": {
+  "stdout": "Kim Min-su.\t2026-03-02\t3:45\nKim Min-su.\ttotal\t3:45\n",
+  "exit": 0,
+  "err_lines": [],
+  "rate_err_lines": []
+ },
+ "09_overnight": {
+  "stdout": "Kim\t2026-03-02\t7:30\nKim\t2026-03-03\t0:10\nKim\ttotal\t7:40\n",
+  "exit": 0,
+  "err_lines": [],
+  "rate_err_lines": []
+ },
+ "10_end_2400": {
+  "stdout": "Kim\t2026-03-02\t8:00\nKim\t2026-03-03\t0:01\nKim\ttotal\t8:01\n",
+  "exit": 0,
+  "err_lines": [],
+  "rate_err_lines": []
+ },
+ "11_break_edges": {
+  "stdout": "Kim\t2026-03-03\t0:01\nKim\t2026-03-04\t1:00\nKim\ttotal\t1:01\n",
+  "exit": 1,
+  "err_lines": [
+   1,
+   4,
+   5
+  ],
+  "rate_err_lines": []
+ },
+ "12_sum_and_sort": {
+  "stdout": "Kim\t2026-03-01\t0:01\nKim\ttotal\t0:01\nLee\t2026-03-02\t1:05\nLee\t2026-03-05\t1:00\nLee\ttotal\t2:05\n",
+  "exit": 0,
+  "err_lines": [],
+  "rate_err_lines": []
+ },
+ "13_case_and_name_sort": {
+  "stdout": "10ri\t2026-03-02\t0:30\n10ri\ttotal\t0:30\nKim\t2026-03-02\t2:00\nKim\ttotal\t2:00\nKim Min\t2026-03-02\t4:00\nKim Min\ttotal\t4:00\nLee\t2026-03-02\t3:00\nLee\ttotal\t3:00\nkim\t2026-03-02\t1:00\nkim\ttotal\t1:00\n",
+  "exit": 0,
+  "err_lines": [],
+  "rate_err_lines": []
+ },
+ "14_long_total": {
+  "stdout": "Kim\t2026-03-01\t12:05\nKim\t2026-03-02\t12:05\nKim\t2026-03-03\t12:05\nKim\t2026-03-04\t12:05\nKim\t2026-03-05\t12:05\nKim\t2026-03-06\t12:05\nKim\t2026-03-07\t12:05\nKim\t2026-03-08\t12:05\nKim\t2026-03-09\t12:05\nKim\t2026-03-10\t12:05\nKim\t2026-03-11\t12:05\nKim\t2026-03-12\t12:05\nKim\ttotal\t145:00\n",
+  "exit": 0,
+  "err_lines": [],
+  "rate_err_lines": []
+ },
+ "15_bad_times": {
+  "stdout": "Kim\t2026-03-02\t1:00\nKim\ttotal\t1:00\n",
+  "exit": 1,
+  "err_lines": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8
+  ],
+  "rate_err_lines": []
+ },
+ "16_bad_breaks": {
+  "stdout": "Kim\t2026-03-07\t0:50\nKim\ttotal\t0:50\n",
+  "exit": 1,
+  "err_lines": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "rate_err_lines": []
+ },
+ "17_field_count": {
+  "stdout": "Kim\t2026-03-03\t1:00\nKim\ttotal\t1:00\n",
+  "exit": 1,
+  "err_lines": [
+   1,
+   2,
+   3
+  ],
+  "rate_err_lines": []
+ },
+ "18_bad_dates": {
+  "stdout": "Kim\t2026-02-31\t1:00\nKim\ttotal\t1:00\n",
+  "exit": 1,
+  "err_lines": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "rate_err_lines": []
+ },
+ "19_bad_names": {
+  "stdout": "Kim Lee\t2026-03-02\t1:00\nKim Lee\ttotal\t1:00\n",
+  "exit": 1,
+  "err_lines": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "rate_err_lines": []
+ },
+ "20_zero_length": {
+  "stdout": "Kim\t2026-03-03\t24:00\nKim\ttotal\t24:00\n",
+  "exit": 1,
+  "err_lines": [
+   1,
+   2
+  ],
+  "rate_err_lines": []
+ },
+ "21_all_invalid": {
+  "stdout": "",
+  "exit": 1,
+  "err_lines": [
+   2,
+   3
+  ],
+  "rate_err_lines": []
+ },
+ "22_overlap_basic_and_touching": {
+  "stdout": "Kim\t2026-03-02\t5:00\nKim\ttotal\t5:00\n",
+  "exit": 1,
+  "err_lines": [
+   3,
+   5
+  ],
+  "rate_err_lines": []
+ },
+ "23_overlap_overnight": {
+  "stdout": "Kim\t2026-03-02\t6:00\nKim\t2026-03-03\t2:00\nKim\ttotal\t8:00\n",
+  "exit": 1,
+  "err_lines": [
+   2
+  ],
+  "rate_err_lines": []
+ },
+ "24_overlap_rejected_not_used": {
+  "stdout": "Kim\t2026-03-02\t2:00\nKim\ttotal\t2:00\n",
+  "exit": 1,
+  "err_lines": [
+   2
+  ],
+  "rate_err_lines": []
+ },
+ "25_overlap_other_person_or_invalid": {
+  "stdout": "Kim\t2026-03-02\t1:00\nKim\ttotal\t1:00\nLee\t2026-03-02\t1:00\nLee\ttotal\t1:00\nkim\t2026-03-02\t1:00\nkim\ttotal\t1:00\n",
+  "exit": 1,
+  "err_lines": [
+   4,
+   5
+  ],
+  "rate_err_lines": []
+ },
+ "26_from": {
+  "stdout": "Kim\t2026-03-03\t2:00\nKim\ttotal\t2:00\nLee\t2026-03-04\t3:00\nLee\ttotal\t3:00\n",
+  "exit": 0,
+  "err_lines": [],
+  "rate_err_lines": []
+ },
+ "27_to_and_person_omitted": {
+  "stdout": "Kim\t2026-03-02\t1:00\nKim\t2026-03-03\t2:00\nKim\ttotal\t3:00\n",
+  "exit": 0,
+  "err_lines": [],
+  "rate_err_lines": []
+ },
+ "28_to_from_reversed_and_overlap_outside": {
+  "stdout": "Kim\t2026-03-03\t1:00\nKim\ttotal\t1:00\nLee\t2026-03-04\t3:00\nLee\ttotal\t3:00\n",
+  "exit": 1,
+  "err_lines": [
+   4,
+   6
+  ],
+  "rate_err_lines": []
+ },
+ "29_from_after_to": {
+  "stdout": "",
+  "exit": 0,
+  "err_lines": [],
+  "rate_err_lines": []
+ },
+ "30_no_args": {
+  "stdout": "",
+  "exit": 2,
+  "err_lines": [],
+  "rate_err_lines": []
+ },
+ "31_missing_file": {
+  "stdout": "",
+  "exit": 2,
+  "err_lines": [],
+  "rate_err_lines": []
+ },
+ "32_unknown_option": {
+  "stdout": "",
+  "exit": 2,
+  "err_lines": [],
+  "rate_err_lines": []
+ },
+ "33_bad_option_date": {
+  "stdout": "",
+  "exit": 2,
+  "err_lines": [],
+  "rate_err_lines": []
+ },
+ "34_duplicate_option": {
+  "stdout": "",
+  "exit": 2,
+  "err_lines": [],
+  "rate_err_lines": []
+ },
+ "35_extra_arg_after_file": {
+  "stdout": "",
+  "exit": 2,
+  "err_lines": [],
+  "rate_err_lines": []
+ },
+ "36_option_missing_value": {
+  "stdout": "",
+  "exit": 2,
+  "err_lines": [],
+  "rate_err_lines": []
+ },
+ "37_summary_spec_example": {
+  "stdout": "Kim\t11:30\t0:00\t138000\nLee\t4:00\t0:00\t-\n*\t15:30\t0:00\t138000\n",
+  "exit": 1,
+  "err_lines": [
+   5,
+   6
+  ],
+  "rate_err_lines": []
+ },
+ "38_summary_overtime": {
+  "stdout": "Kim\t19:00\t3:00\t205000\n*\t19:00\t3:00\t205000\n",
+  "exit": 0,
+  "err_lines": [],
+  "rate_err_lines": []
+ },
+ "39_summary_overtime_across_shifts": {
+  "stdout": "Kim\t15:00\t1:00\t139500\n*\t15:00\t1:00\t139500\n",
+  "exit": 0,
+  "err_lines": [],
+  "rate_err_lines": []
+ },
+ "40_summary_floor_per_date": {
+  "stdout": "Kim\t8:27\t0:13\t85590\n*\t8:27\t0:13\t85590\n",
+  "exit": 0,
+  "err_lines": [],
+  "rate_err_lines": []
+ },
+ "41_summary_without_rates": {
+  "stdout": "Kim\t10:00\t2:00\t-\nLee\t1:00\t0:00\t-\n*\t11:00\t2:00\t-\n",
+  "exit": 0,
+  "err_lines": [],
+  "rate_err_lines": []
+ },
+ "42_summary_partial_rates": {
+  "stdout": "Kim\t10:00\t2:00\t-\nLee\t11:00\t2:00\t240000\n*\t21:00\t4:00\t240000\n",
+  "exit": 0,
+  "err_lines": [],
+  "rate_err_lines": []
+ },
+ "43_summary_nothing_to_print": {
+  "stdout": "",
+  "exit": 0,
+  "err_lines": [],
+  "rate_err_lines": []
+ },
+ "44_summary_overnight_overtime": {
+  "stdout": "Kim\t12:30\t4:00\t179002\n*\t12:30\t4:00\t179002\n",
+  "exit": 0,
+  "err_lines": [],
+  "rate_err_lines": []
+ },
+ "45_rates_validation": {
+  "stdout": "A\t1:00\t0:00\t-\nC\t1:00\t0:00\t1000000\nG\t1:00\t0:00\t12000\n*\t3:00\t0:00\t1012000\n",
+  "exit": 1,
+  "err_lines": [],
+  "rate_err_lines": [
+   4,
+   5,
+   6,
+   8,
+   9,
+   10,
+   11,
+   13,
+   14
+  ]
+ },
+ "46_rates_header_not_first_line": {
+  "stdout": "Kim\t1:00\t0:00\t10000\n*\t1:00\t0:00\t10000\n",
+  "exit": 1,
+  "err_lines": [],
+  "rate_err_lines": [
+   2
+  ]
+ },
+ "47_rates_checked_in_daily": {
+  "stdout": "Kim\t2026-03-02\t1:00\nKim\ttotal\t1:00\n",
+  "exit": 1,
+  "err_lines": [],
+  "rate_err_lines": [
+   1
+  ]
+ },
+ "48_rates_missing_file": {
+  "stdout": "",
+  "exit": 2,
+  "err_lines": [],
+  "rate_err_lines": []
+ },
+ "49_person_filter": {
+  "stdout": "Kim\t2026-03-02\t1:00\nKim\t2026-03-03\t3:00\nKim\ttotal\t4:00\n",
+  "exit": 0,
+  "err_lines": [],
+  "rate_err_lines": []
+ },
+ "50_person_repeat_and_unknown": {
+  "stdout": "Kim\t2026-03-02\t1:00\nKim\ttotal\t1:00\n",
+  "exit": 0,
+  "err_lines": [],
+  "rate_err_lines": []
+ },
+ "51_person_summary_rates": {
+  "stdout": "Lee\t10:00\t2:00\t121000\n*\t10:00\t2:00\t121000\n",
+  "exit": 0,
+  "err_lines": [],
+  "rate_err_lines": []
+ },
+ "52_person_validation_whole_file": {
+  "stdout": "Kim\t2026-03-02\t1:00\nKim\ttotal\t1:00\n",
+  "exit": 1,
+  "err_lines": [
+   3,
+   4
+  ],
+  "rate_err_lines": []
+ },
+ "53_person_exact_match": {
+  "stdout": "Kim Min\t2026-03-02\t2:00\nKim Min\ttotal\t2:00\n",
+  "exit": 0,
+  "err_lines": [],
+  "rate_err_lines": []
+ },
+ "54_summary_with_date_range": {
+  "stdout": "Kim\t10:00\t2:00\t110000\n*\t10:00\t2:00\t110000\n",
+  "exit": 0,
+  "err_lines": [],
+  "rate_err_lines": []
+ },
+ "55_summary_sort_and_star_last": {
+  "stdout": "10ri\t1:00\t0:00\t10000\nKim\t1:00\t0:00\t10000\nkim\t1:00\t0:00\t10000\n*\t3:00\t0:00\t30000\n",
+  "exit": 0,
+  "err_lines": [],
+  "rate_err_lines": []
+ },
+ "56_summary_max_rate_long_day": {
+  "stdout": "Kim\t59:59\t43:59\t81975000\n*\t59:59\t43:59\t81975000\n",
+  "exit": 0,
+  "err_lines": [],
+  "rate_err_lines": []
+ },
+ "57_cli_bad_format": {
+  "stdout": "",
+  "exit": 2,
+  "err_lines": [],
+  "rate_err_lines": []
+ },
+ "58_cli_duplicate_rates": {
+  "stdout": "",
+  "exit": 2,
+  "err_lines": [],
+  "rate_err_lines": []
+ },
+ "59_cli_bad_person_name": {
+  "stdout": "",
+  "exit": 2,
+  "err_lines": [],
+  "rate_err_lines": []
+ },
+ "60_cli_duplicate_format": {
+  "stdout": "",
+  "exit": 2,
+  "err_lines": [],
+  "rate_err_lines": []
+ }
+}

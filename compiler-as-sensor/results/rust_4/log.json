@@ -1,0 +1,108 @@
+{
+ "run": "rust_4",
+ "init": {
+  "model": "claude-opus-5-5",
+  "permissionMode": "auto",
+  "mcp_servers": [],
+  "plugins": [
+   {
+    "name": "cc-plugin-agents-md",
+    "path": "builtin",
+    "source": "cc-plugin-agents-md@builtin"
+   },
+   {
+    "name": "cc-plugin-telemetry",
+    "path": "builtin",
+    "source": "cc-plugin-telemetry@builtin"
+   },
+   {
+    "name": "cc-plugin-privacy",
+    "path": "builtin",
+    "source": "cc-plugin-privacy@builtin"
+   },
+   {
+    "name": "cc-plugin-plugin-authoring",
+    "path": "builtin",
+    "source": "cc-plugin-plugin-authoring@builtin"
+   }
+  ],
+  "tools": 30,
+  "skills": [
+   "deep-research",
+   "design",
+   "slides",
+   "design-sync",
+   "dataviz",
+   "artifact-diagramming",
+   "whiteboard",
+   "artifact-capabilities",
+   "update-config",
+   "verify",
+   "debug",
+   "code-review",
+   "simplify",
+   "batch",
+   "fewer-permission-prompts",
+   "doctor",
+   "loop",
+   "schedule",
+   "claude-api",
+   "workflow-authoring",
+   "run",
+   "run-skill-generator",
+   "plugin-authoring"
+  ],
+  "claude_code_version": "2.1.327"
+ },
+ "duration_s": 126.9,
+ "turns": 15,
+ "cost_usd": 0.62,
+ "is_error": false,
+ "permission_denials": 0,
+ "tool_calls": 14,
+ "checker_runs": 5,
+ "errors": {
+  "test": {
+   "runs_with_errors": 2,
+   "errors_total": 2
+  },
+  "clippy": {
+   "runs_with_errors": 1,
+   "errors_total": 2
+  }
+ },
+ "fix_cycles": {
+  "clippy": 1,
+  "test": 1
+ },
+ "outside_access": [],
+ "pip_install": [],
+ "checks": [
+  {
+   "cmd": "cd \"<scratch>/runs09/rust_4\" && sed -i 's|= 9597.08.. → 9597|= 1",
+   "found": {
+    "test": 1
+   }
+  },
+  {
+   "cmd": "cd \"<scratch>/runs09/rust_4\" && sed -i 's/\\\\t9597\\\\n/\\\\t11186\\\\n",
+   "found": {
+    "clippy": 2
+   }
+  },
+  {
+   "cmd": "cd \"<scratch>/runs09/rust_4\" && cargo clippy --all-targets 2>&1 ",
+   "found": {
+    "test": 1
+   }
+  },
+  {
+   "cmd": "cd \"<scratch>/runs09/rust_4\" && cargo test 2>&1 | grep -B2 -A6 p",
+   "found": {}
+  },
+  {
+   "cmd": "cd \"<scratch>/runs09/rust_4\" && cargo test 2>&1 | grep 'test res",
+   "found": {}
+  }
+ ]
+}

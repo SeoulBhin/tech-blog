@@ -1,0 +1,25 @@
+### [test 1] $ cd "<scratch>/runs09/rust_3" && sed -i 's/^2026-01-01,A,02:00,22:00$/2026-01-01,A,02:00,20:00/; s/^2026-
+test tests::field_validation ... ok
+test tests::pay_floor_per_day_and_no_rates ... ok
+test tests::arg_errors ... FAILED
+test tests::spec_example_summary ... ok
+
+failures:
+
+---- tests::arg_errors stdout ----
+
+thread 'tests::arg_errors' (26980) panicked at src\main.rs:564:13:
+["--person", " Kim", "f"]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    tests::arg_errors
+
+test result: FAILED. 8 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `--bin timesheet`
+    Checking timesheet v0.1.0 (<scratch>\runs09\rust_3)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.36s
+Shell cwd was reset to <scratch>\runs09\rust_3
+[This command modified 1 file you've previously read: src\main.rs. Call Read before editing.]

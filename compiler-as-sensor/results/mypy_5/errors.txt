@@ -1,0 +1,45 @@
+### [test 1] $ cd "<scratch>/runs09/mypy_5" && PYTHONUTF8=1 python -m unittest 2>&1 | tail -30; ../_mypy/Scripts/python
+........F......
+
+======================================================================
+
+FAIL: test_overlap_rules (test_timesheet.TimesheetTest.test_overlap_rules)
+
+----------------------------------------------------------------------
+
+Traceback (most recent call last):
+
+  File "<scratch>\runs09\mypy_5\test_timesheet.py", line 140, in test_overlap_rules
+
+    self.assertEqual(r.err_lines(), ["line 2"])
+
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+AssertionError: Lists differ: ['line 2', 'line 7'] != ['line 2']
+
+
+
+First list contains 1 additional elements.
+
+First extra element 1:
+
+'line 7'
+
+
+
+- ['line 2', 'line 7']
+
++ ['line 2']
+
+
+
+----------------------------------------------------------------------
+
+Ran 15 tests in 5.138s
+
+
+
+FAILED (failures=1)
+
+Success: no issues found in 2 source files
+Shell cwd was reset to <scratch>\runs09\mypy_5

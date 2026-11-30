@@ -1,0 +1,41 @@
+### [test 1] $ cd "<scratch>/runs09/python_5" && PYTHONUTF8=1 python -m unittest -v 2>&1 | tail -20
+test_filters (test_timesheet.TimesheetTest.test_filters) ... ok
+
+test_overtime_and_pay_floor (test_timesheet.TimesheetTest.test_overtime_and_pay_floor) ... ok
+
+test_person_twice_ok (test_timesheet.TimesheetTest.test_person_twice_ok) ... ok
+
+test_rates_errors (test_timesheet.TimesheetTest.test_rates_errors) ... FAIL
+
+test_usage_errors (test_timesheet.TimesheetTest.test_usage_errors) ... ok
+
+test_validation (test_timesheet.TimesheetTest.test_validation) ... ok
+
+
+
+======================================================================
+
+FAIL: test_rates_errors (test_timesheet.TimesheetTest.test_rates_errors)
+
+----------------------------------------------------------------------
+
+Traceback (most recent call last):
+
+  File "<scratch>\runs09\python_5\test_timesheet.py", line 113, in test_rates_errors
+
+    self.assertEqual(len(err.splitlines()), 5)
+
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+AssertionError: 4 != 5
+
+
+
+----------------------------------------------------------------------
+
+Ran 8 tests in 2.706s
+
+
+
+FAILED (failures=1)
+Shell cwd was reset to <scratch>\runs09\python_5

@@ -1,0 +1,99 @@
+### [clippy 1] $ cd "<scratch>/runs09/rust_2" && cargo test --quiet 2>&1 | tail -20 && cargo clippy --quiet 2>&1 | tail -
+running 9 tests
+.. 2/9
+tests::arg_errors --- FAILED
+......
+failures:
+
+---- tests::arg_errors stdout ----
+
+thread 'tests::arg_errors' (4472) panicked at src\main.rs:540:9:
+assertion failed: args(&["--person", " A", "f"]).is_err()
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    tests::arg_errors
+
+test result: FAILED. 8 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `--bin timesheet`
+warning: very complex type used. Consider factoring parts into `type` definitions
+   --> src\main.rs:146:23
+    |
+146 |     let mut accepted: HashMap<(String, String), Vec<(u32, u32, usize)>> = HashMap::new();
+    |                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#type_complexity
+    = note: `#[warn(clippy::type_complexity)]` on by default
+
+line 5: overlaps line 4
+line 6: zero-length shift
+Kim^I2026-03-02^I8:00$
+Kim^I2026-03-03^I3:30$
+Kim^Itotal^I11:30$
+Lee^I2026-03-02^I4:00$
+Lee^Itotal^I4:00$
+exit=1
+line 5: overlaps line 4
+line 6: zero-length shift
+Kim	11:30	0:00	138000
+Lee	4:00	0:00	-
+*	15:30	0:00	138000
+exit=1
+timesheet: cannot open '<scratch>/nope.csv': 지정된 파일을 찾을 수 없습니다. (os error 2)
+exit=2
+timesheet: unexpected argument after FILE: 'extra'
+usage: timesheet [--from DATE] [--to DATE] [--person NAME]... [--rates RATES_FILE] [--format daily|summary] FILE
+exit=2
+Shell cwd was reset to <scratch>\runs09\rust_2
+
+### [test 1] $ cd "<scratch>/runs09/rust_2" && cargo test --quiet 2>&1 | tail -20 && cargo clippy --quiet 2>&1 | tail -
+running 9 tests
+.. 2/9
+tests::arg_errors --- FAILED
+......
+failures:
+
+---- tests::arg_errors stdout ----
+
+thread 'tests::arg_errors' (4472) panicked at src\main.rs:540:9:
+assertion failed: args(&["--person", " A", "f"]).is_err()
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    tests::arg_errors
+
+test result: FAILED. 8 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `--bin timesheet`
+warning: very complex type used. Consider factoring parts into `type` definitions
+   --> src\main.rs:146:23
+    |
+146 |     let mut accepted: HashMap<(String, String), Vec<(u32, u32, usize)>> = HashMap::new();
+    |                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#type_complexity
+    = note: `#[warn(clippy::type_complexity)]` on by default
+
+line 5: overlaps line 4
+line 6: zero-length shift
+Kim^I2026-03-02^I8:00$
+Kim^I2026-03-03^I3:30$
+Kim^Itotal^I11:30$
+Lee^I2026-03-02^I4:00$
+Lee^Itotal^I4:00$
+exit=1
+line 5: overlaps line 4
+line 6: zero-length shift
+Kim	11:30	0:00	138000
+Lee	4:00	0:00	-
+*	15:30	0:00	138000
+exit=1
+timesheet: cannot open '<scratch>/nope.csv': 지정된 파일을 찾을 수 없습니다. (os error 2)
+exit=2
+timesheet: unexpected argument after FILE: 'extra'
+usage: timesheet [--from DATE] [--to DATE] [--person NAME]... [--rates RATES_FILE] [--format daily|summary] FILE
+exit=2
+Shell cwd was reset to <scratch>\runs09\rust_2

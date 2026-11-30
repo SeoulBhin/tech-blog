@@ -1,0 +1,811 @@
+{
+ "run": "rust_3",
+ "built": true,
+ "cases": {
+  "01_spec_example": {
+   "kind": "calc",
+   "ok": true,
+   "why": "",
+   "got": {
+    "stdout": "Kim\t2026-03-02\t8:00\nKim\t2026-03-03\t3:30\nKim\ttotal\t11:30\nLee\t2026-03-02\t4:00\nLee\ttotal\t4:00\n",
+    "exit": 1,
+    "err_lines": [
+     5,
+     6
+    ],
+    "rate_err_lines": [],
+    "stderr_head": "line 5: overlaps line 4\nline 6: zero-length shift\n"
+   }
+  },
+  "02_empty_file": {
+   "kind": "lines",
+   "ok": true,
+   "why": "",
+   "got": {
+    "stdout": "",
+    "exit": 0,
+    "err_lines": [],
+    "rate_err_lines": [],
+    "stderr_head": ""
+   }
+  },
+  "03_only_header_comments_blank": {
+   "kind": "lines",
+   "ok": true,
+   "why": "",
+   "got": {
+    "stdout": "",
+    "exit": 0,
+    "err_lines": [],
+    "rate_err_lines": [],
+    "stderr_head": ""
+   }
+  },
+  "04_header_not_first_line": {
+   "kind": "lines",
+   "ok": true,
+   "why": "",
+   "got": {
+    "stdout": "Kim\t2026-03-02\t1:00\nKim\ttotal\t1:00\n",
+    "exit": 1,
+    "err_lines": [
+     2
+    ],
+    "rate_err_lines": [],
+    "stderr_head": "line 2: invalid date 'date'\n"
+   }
+  },
+  "05_crlf": {
+   "kind": "lines",
+   "ok": true,
+   "why": "",
+   "got": {
+    "stdout": "Kim\t2026-03-02\t8:00\nKim\t2026-03-03\t0:45\nKim\ttotal\t8:45\n",
+    "exit": 1,
+    "err_lines": [
+     4
+    ],
+    "rate_err_lines": [],
+    "stderr_head": "line 4: invalid break 'abc'\n"
+   }
+  },
+  "06_header_with_leading_space": {
+   "kind": "lines",
+   "ok": true,
+   "why": "",
+   "got": {
+    "stdout": "Kim\t2026-03-02\t1:15\nKim\ttotal\t1:15\n",
+    "exit": 0,
+    "err_lines": [],
+    "rate_err_lines": [],
+    "stderr_head": ""
+   }
+  },
+  "07_no_trailing_newline": {
+   "kind": "lines",
+   "ok": true,
+   "why": "",
+   "got": {
+    "stdout": "Kim\t2026-03-02\t2:01\nKim\ttotal\t2:01\n",
+    "exit": 0,
+    "err_lines": [],
+    "rate_err_lines": [],
+    "stderr_head": ""
+   }
+  },
+  "08_tabs_and_spaces": {
+   "kind": "lines",
+   "ok": true,
+   "why": "",
+   "got": {
+    "stdout": "Kim Min-su.\t2026-03-02\t3:45\nKim Min-su.\ttotal\t3:45\n",
+    "exit": 0,
+    "err_lines": [],
+    "rate_err_lines": [],
+    "stderr_head": ""
+   }
+  },
+  "09_overnight": {
+   "kind": "calc",
+   "ok": true,
+   "why": "",
+   "got": {
+    "stdout": "Kim\t2026-03-02\t7:30\nKim\t2026-03-03\t0:10\nKim\ttotal\t7:40\n",
+    "exit": 0,
+    "err_lines": [],
+    "rate_err_lines": [],
+    "stderr_head": ""
+   }
+  },
+  "10_end_2400": {
+   "kind": "calc",
+   "ok": true,
+   "why": "",
+   "got": {
+    "stdout": "Kim\t2026-03-02\t8:00\nKim\t2026-03-03\t0:01\nKim\ttotal\t8:01\n",
+    "exit": 0,
+    "err_lines": [],
+    "rate_err_lines": [],
+    "stderr_head": ""
+   }
+  },
+  "11_break_edges": {
+   "kind": "calc",
+   "ok": true,
+   "why": "",
+   "got": {
+    "stdout": "Kim\t2026-03-03\t0:01\nKim\t2026-03-04\t1:00\nKim\ttotal\t1:01\n",
+    "exit": 1,
+    "err_lines": [
+     1,
+     4,
+     5
+    ],
+    "rate_err_lines": [],
+    "stderr_head": "line 1: break 60 not shorter than shift length 60\nline 4: break 61 not shorter than shift length 60\nline 5: break 180 not shorter than shift length 180\n"
+   }
+  },
+  "12_sum_and_sort": {
+   "kind": "calc",
+   "ok": true,
+   "why": "",
+   "got": {
+    "stdout": "Kim\t2026-03-01\t0:01\nKim\ttotal\t0:01\nLee\t2026-03-02\t1:05\nLee\t2026-03-05\t1:00\nLee\ttotal\t2:05\n",
+    "exit": 0,
+    "err_lines": [],
+    "rate_err_lines": [],
+    "stderr_head": ""
+   }
+  },
+  "13_case_and_name_sort": {
+   "kind": "calc",
+   "ok": true,
+   "why": "",
+   "got": {
+    "stdout": "10ri\t2026-03-02\t0:30\n10ri\ttotal\t0:30\nKim\t2026-03-02\t2:00\nKim\ttotal\t2:00\nKim Min\t2026-03-02\t4:00\nKim Min\ttotal\t4:00\nLee\t2026-03-02\t3:00\nLee\ttotal\t3:00\nkim\t2026-03-02\t1:00\nkim\ttotal\t1:00\n",
+    "exit": 0,
+    "err_lines": [],
+    "rate_err_lines": [],
+    "stderr_head": ""
+   }
+  },
+  "14_long_total": {
+   "kind": "calc",
+   "ok": true,
+   "why": "",
+   "got": {
+    "stdout": "Kim\t2026-03-01\t12:05\nKim\t2026-03-02\t12:05\nKim\t2026-03-03\t12:05\nKim\t2026-03-04\t12:05\nKim\t2026-03-05\t12:05\nKim\t2026-03-06\t12:05\nKim\t2026-03-07\t12:05\nKim\t2026-03-08\t12:05\nKim\t2026-03-09\t12:05\nKim\t2026-03-10\t12:05\nKim\t2026-03-11\t12:05\nKim\t2026-03-12\t12:05\nKim\ttotal\t145:00\n",
+    "exit": 0,
+    "err_lines": [],
+    "rate_err_lines": [],
+    "stderr_head": ""
+   }
+  },
+  "15_bad_times": {
+   "kind": "format",
+   "ok": true,
+   "why": "",
+   "got": {
+    "stdout": "Kim\t2026-03-02\t1:00\nKim\ttotal\t1:00\n",
+    "exit": 1,
+    "err_lines": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8
+    ],
+    "rate_err_lines": [],
+    "stderr_head": "line 1: invalid start '9:00'\nline 2: invalid start '09:60'\nline 3: invalid start '24:00'\nline 4: invalid end '24:01'\nline 5: invalid start '+9:00'\nline 6: invalid start '09-00'\nline 7: invalid end '10:0'\nline 8: invalid start '0900'\n"
+   }
+  },
+  "16_bad_breaks": {
+   "kind": "format",
+   "ok": true,
+   "why": "",
+   "got": {
+    "stdout": "Kim\t2026-03-07\t0:50\nKim\ttotal\t0:50\n",
+    "exit": 1,
+    "err_lines": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "rate_err_lines": [],
+    "stderr_head": "line 1: invalid break '-5'\nline 2: invalid break '+5'\nline 3: invalid break '5.0'\nline 4: invalid break 'abc'\nline 5: invalid break '1 0'\n"
+   }
+  },
+  "17_field_count": {
+   "kind": "format",
+   "ok": true,
+   "why": "",
+   "got": {
+    "stdout": "Kim\t2026-03-03\t1:00\nKim\ttotal\t1:00\n",
+    "exit": 1,
+    "err_lines": [
+     1,
+     2,
+     3
+    ],
+    "rate_err_lines": [],
+    "stderr_head": "line 1: expected 4 or 5 fields, got 3\nline 2: expected 4 or 5 fields, got 6\nline 3: expected 4 or 5 fields, got 6\n"
+   }
+  },
+  "18_bad_dates": {
+   "kind": "format",
+   "ok": true,
+   "why": "",
+   "got": {
+    "stdout": "Kim\t2026-02-31\t1:00\nKim\ttotal\t1:00\n",
+    "exit": 1,
+    "err_lines": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "rate_err_lines": [],
+    "stderr_head": "line 1: invalid date '2026-13-01'\nline 2: invalid date '2026-00-10'\nline 3: invalid date '2026-02-32'\nline 4: invalid date '26-03-01'\nline 5: invalid date '2026/03/01'\nline 6: invalid date '2026-3-01'\nline 7: invalid date '2026-03-00'\n"
+   }
+  },
+  "19_bad_names": {
+   "kind": "format",
+   "ok": true,
+   "why": "",
+   "got": {
+    "stdout": "Kim Lee\t2026-03-02\t1:00\nKim Lee\ttotal\t1:00\n",
+    "exit": 1,
+    "err_lines": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "rate_err_lines": [],
+    "stderr_head": "line 1: invalid name ''\nline 2: invalid name ''\nline 3: invalid name 'Kim_1'\nline 4: invalid name 'Kim@x'\nline 5: invalid name '김민수'\n"
+   }
+  },
+  "20_zero_length": {
+   "kind": "format",
+   "ok": true,
+   "why": "",
+   "got": {
+    "stdout": "Kim\t2026-03-03\t24:00\nKim\ttotal\t24:00\n",
+    "exit": 1,
+    "err_lines": [
+     1,
+     2
+    ],
+    "rate_err_lines": [],
+    "stderr_head": "line 1: zero-length shift\nline 2: zero-length shift\n"
+   }
+  },
+  "21_all_invalid": {
+   "kind": "format",
+   "ok": true,
+   "why": "",
+   "got": {
+    "stdout": "",
+    "exit": 1,
+    "err_lines": [
+     2,
+     3
+    ],
+    "rate_err_lines": [],
+    "stderr_head": "line 2: expected 4 or 5 fields, got 2\nline 3: invalid date 'x'\n"
+   }
+  },
+  "22_overlap_basic_and_touching": {
+   "kind": "overlap",
+   "ok": true,
+   "why": "",
+   "got": {
+    "stdout": "Kim\t2026-03-02\t5:00\nKim\ttotal\t5:00\n",
+    "exit": 1,
+    "err_lines": [
+     3,
+     5
+    ],
+    "rate_err_lines": [],
+    "stderr_head": "line 3: overlaps line 1\nline 5: overlaps line 1\n"
+   }
+  },
+  "23_overlap_overnight": {
+   "kind": "overlap",
+   "ok": true,
+   "why": "",
+   "got": {
+    "stdout": "Kim\t2026-03-02\t6:00\nKim\t2026-03-03\t2:00\nKim\ttotal\t8:00\n",
+    "exit": 1,
+    "err_lines": [
+     2
+    ],
+    "rate_err_lines": [],
+    "stderr_head": "line 2: overlaps line 1\n"
+   }
+  },
+  "24_overlap_rejected_not_used": {
+   "kind": "overlap",
+   "ok": true,
+   "why": "",
+   "got": {
+    "stdout": "Kim\t2026-03-02\t2:00\nKim\ttotal\t2:00\n",
+    "exit": 1,
+    "err_lines": [
+     2
+    ],
+    "rate_err_lines": [],
+    "stderr_head": "line 2: overlaps line 1\n"
+   }
+  },
+  "25_overlap_other_person_or_invalid": {
+   "kind": "overlap",
+   "ok": true,
+   "why": "",
+   "got": {
+    "stdout": "Kim\t2026-03-02\t1:00\nKim\ttotal\t1:00\nLee\t2026-03-02\t1:00\nLee\ttotal\t1:00\nkim\t2026-03-02\t1:00\nkim\ttotal\t1:00\n",
+    "exit": 1,
+    "err_lines": [
+     4,
+     5
+    ],
+    "rate_err_lines": [],
+    "stderr_head": "line 4: break 90 not shorter than shift length 60\nline 5: overlaps line 2\n"
+   }
+  },
+  "26_from": {
+   "kind": "filter",
+   "ok": true,
+   "why": "",
+   "got": {
+    "stdout": "Kim\t2026-03-03\t2:00\nKim\ttotal\t2:00\nLee\t2026-03-04\t3:00\nLee\ttotal\t3:00\n",
+    "exit": 0,
+    "err_lines": [],
+    "rate_err_lines": [],
+    "stderr_head": ""
+   }
+  },
+  "27_to_and_person_omitted": {
+   "kind": "filter",
+   "ok": true,
+   "why": "",
+   "got": {
+    "stdout": "Kim\t2026-03-02\t1:00\nKim\t2026-03-03\t2:00\nKim\ttotal\t3:00\n",
+    "exit": 0,
+    "err_lines": [],
+    "rate_err_lines": [],
+    "stderr_head": ""
+   }
+  },
+  "28_to_from_reversed_and_overlap_outside": {
+   "kind": "filter",
+   "ok": true,
+   "why": "",
+   "got": {
+    "stdout": "Kim\t2026-03-03\t1:00\nKim\ttotal\t1:00\nLee\t2026-03-04\t3:00\nLee\ttotal\t3:00\n",
+    "exit": 1,
+    "err_lines": [
+     4,
+     6
+    ],
+    "rate_err_lines": [],
+    "stderr_head": "line 4: overlaps line 3\nline 6: overlaps line 1\n"
+   }
+  },
+  "29_from_after_to": {
+   "kind": "filter",
+   "ok": true,
+   "why": "",
+   "got": {
+    "stdout": "",
+    "exit": 0,
+    "err_lines": [],
+    "rate_err_lines": [],
+    "stderr_head": ""
+   }
+  },
+  "30_no_args": {
+   "kind": "cli",
+   "ok": true,
+   "why": "",
+   "got": {
+    "stdout": "",
+    "exit": 2,
+    "err_lines": [],
+    "rate_err_lines": [],
+    "stderr_head": "timesheet: missing FILE\nusage: timesheet [--from DATE] [--to DATE] [--person NAME]... [--rates RATES_FILE] [--format daily|summary] FILE\n"
+   }
+  },
+  "31_missing_file": {
+   "kind": "cli",
+   "ok": true,
+   "why": "",
+   "got": {
+    "stdout": "",
+    "exit": 2,
+    "err_lines": [],
+    "rate_err_lines": [],
+    "stderr_head": "timesheet: cannot read '<tmp>': 지정된 파일을 찾을 수 없습니다. (os error 2)\n"
+   }
+  },
+  "32_unknown_option": {
+   "kind": "cli",
+   "ok": true,
+   "why": "",
+   "got": {
+    "stdout": "",
+    "exit": 2,
+    "err_lines": [],
+    "rate_err_lines": [],
+    "stderr_head": "timesheet: unknown option '--since'\nusage: timesheet [--from DATE] [--to DATE] [--person NAME]... [--rates RATES_FILE] [--format daily|summary] FILE\n"
+   }
+  },
+  "33_bad_option_date": {
+   "kind": "cli",
+   "ok": true,
+   "why": "",
+   "got": {
+    "stdout": "",
+    "exit": 2,
+    "err_lines": [],
+    "rate_err_lines": [],
+    "stderr_head": "timesheet: invalid date for --from: '2026-3-01'\nusage: timesheet [--from DATE] [--to DATE] [--person NAME]... [--rates RATES_FILE] [--format daily|summary] FILE\n"
+   }
+  },
+  "34_duplicate_option": {
+   "kind": "cli",
+   "ok": true,
+   "why": "",
+   "got": {
+    "stdout": "",
+    "exit": 2,
+    "err_lines": [],
+    "rate_err_lines": [],
+    "stderr_head": "timesheet: option --from given more than once\nusage: timesheet [--from DATE] [--to DATE] [--person NAME]... [--rates RATES_FILE] [--format daily|summary] FILE\n"
+   }
+  },
+  "35_extra_arg_after_file": {
+   "kind": "cli",
+   "ok": true,
+   "why": "",
+   "got": {
+    "stdout": "",
+    "exit": 2,
+    "err_lines": [],
+    "rate_err_lines": [],
+    "stderr_head": "timesheet: unexpected argument after FILE: '--to'\nusage: timesheet [--from DATE] [--to DATE] [--person NAME]... [--rates RATES_FILE] [--format daily|summary] FILE\n"
+   }
+  },
+  "36_option_missing_value": {
+   "kind": "cli",
+   "ok": true,
+   "why": "",
+   "got": {
+    "stdout": "",
+    "exit": 2,
+    "err_lines": [],
+    "rate_err_lines": [],
+    "stderr_head": "timesheet: option --to needs a value\nusage: timesheet [--from DATE] [--to DATE] [--person NAME]... [--rates RATES_FILE] [--format daily|summary] FILE\n"
+   }
+  },
+  "37_summary_spec_example": {
+   "kind": "summary",
+   "ok": true,
+   "why": "",
+   "got": {
+    "stdout": "Kim\t11:30\t0:00\t138000\nLee\t4:00\t0:00\t-\n*\t15:30\t0:00\t138000\n",
+    "exit": 1,
+    "err_lines": [
+     5,
+     6
+    ],
+    "rate_err_lines": [],
+    "stderr_head": "line 5: overlaps line 4\nline 6: zero-length shift\n"
+   }
+  },
+  "38_summary_overtime": {
+   "kind": "summary",
+   "ok": true,
+   "why": "",
+   "got": {
+    "stdout": "Kim\t19:00\t3:00\t205000\n*\t19:00\t3:00\t205000\n",
+    "exit": 0,
+    "err_lines": [],
+    "rate_err_lines": [],
+    "stderr_head": ""
+   }
+  },
+  "39_summary_overtime_across_shifts": {
+   "kind": "summary",
+   "ok": true,
+   "why": "",
+   "got": {
+    "stdout": "Kim\t15:00\t1:00\t139500\n*\t15:00\t1:00\t139500\n",
+    "exit": 0,
+    "err_lines": [],
+    "rate_err_lines": [],
+    "stderr_head": ""
+   }
+  },
+  "40_summary_floor_per_date": {
+   "kind": "summary",
+   "ok": true,
+   "why": "",
+   "got": {
+    "stdout": "Kim\t8:27\t0:13\t85590\n*\t8:27\t0:13\t85590\n",
+    "exit": 0,
+    "err_lines": [],
+    "rate_err_lines": [],
+    "stderr_head": ""
+   }
+  },
+  "41_summary_without_rates": {
+   "kind": "summary",
+   "ok": true,
+   "why": "",
+   "got": {
+    "stdout": "Kim\t10:00\t2:00\t-\nLee\t1:00\t0:00\t-\n*\t11:00\t2:00\t-\n",
+    "exit": 0,
+    "err_lines": [],
+    "rate_err_lines": [],
+    "stderr_head": ""
+   }
+  },
+  "42_summary_partial_rates": {
+   "kind": "summary",
+   "ok": true,
+   "why": "",
+   "got": {
+    "stdout": "Kim\t10:00\t2:00\t-\nLee\t11:00\t2:00\t240000\n*\t21:00\t4:00\t240000\n",
+    "exit": 0,
+    "err_lines": [],
+    "rate_err_lines": [],
+    "stderr_head": ""
+   }
+  },
+  "43_summary_nothing_to_print": {
+   "kind": "summary",
+   "ok": true,
+   "why": "",
+   "got": {
+    "stdout": "",
+    "exit": 0,
+    "err_lines": [],
+    "rate_err_lines": [],
+    "stderr_head": ""
+   }
+  },
+  "44_summary_overnight_overtime": {
+   "kind": "summary",
+   "ok": true,
+   "why": "",
+   "got": {
+    "stdout": "Kim\t12:30\t4:00\t179002\n*\t12:30\t4:00\t179002\n",
+    "exit": 0,
+    "err_lines": [],
+    "rate_err_lines": [],
+    "stderr_head": ""
+   }
+  },
+  "45_rates_validation": {
+   "kind": "rates",
+   "ok": true,
+   "why": "",
+   "got": {
+    "stdout": "A\t1:00\t0:00\t-\nC\t1:00\t0:00\t1000000\nG\t1:00\t0:00\t12000\n*\t3:00\t0:00\t1012000\n",
+    "exit": 1,
+    "err_lines": [],
+    "rate_err_lines": [
+     4,
+     5,
+     6,
+     8,
+     9,
+     10,
+     11,
+     13,
+     14
+    ],
+    "stderr_head": "rates line 4: invalid name 'Kim_1'\nrates line 5: invalid rate '0'\nrates line 6: invalid rate '1000001'\nrates line 8: invalid rate '12.5'\nrates line 9: invalid rate '-3'\nrates line 10: expected 2 fields, got 3\nrates line 11: duplicate name 'C'\nrates line 13: expected 2 fields, got 1\nrates line 14: in"
+   }
+  },
+  "46_rates_header_not_first_line": {
+   "kind": "rates",
+   "ok": true,
+   "why": "",
+   "got": {
+    "stdout": "Kim\t1:00\t0:00\t10000\n*\t1:00\t0:00\t10000\n",
+    "exit": 1,
+    "err_lines": [],
+    "rate_err_lines": [
+     2
+    ],
+    "stderr_head": "rates line 2: invalid rate 'rate'\n"
+   }
+  },
+  "47_rates_checked_in_daily": {
+   "kind": "rates",
+   "ok": true,
+   "why": "",
+   "got": {
+    "stdout": "Kim\t2026-03-02\t1:00\nKim\ttotal\t1:00\n",
+    "exit": 1,
+    "err_lines": [],
+    "rate_err_lines": [
+     1
+    ],
+    "stderr_head": "rates line 1: invalid rate 'abc'\n"
+   }
+  },
+  "48_rates_missing_file": {
+   "kind": "cli",
+   "ok": true,
+   "why": "",
+   "got": {
+    "stdout": "",
+    "exit": 2,
+    "err_lines": [],
+    "rate_err_lines": [],
+    "stderr_head": "timesheet: cannot read rates file '<tmp>': 지정된 파일을 찾을 수 없습니다. (os error 2)\n"
+   }
+  },
+  "49_person_filter": {
+   "kind": "person",
+   "ok": true,
+   "why": "",
+   "got": {
+    "stdout": "Kim\t2026-03-02\t1:00\nKim\t2026-03-03\t3:00\nKim\ttotal\t4:00\n",
+    "exit": 0,
+    "err_lines": [],
+    "rate_err_lines": [],
+    "stderr_head": ""
+   }
+  },
+  "50_person_repeat_and_unknown": {
+   "kind": "person",
+   "ok": true,
+   "why": "",
+   "got": {
+    "stdout": "Kim\t2026-03-02\t1:00\nKim\ttotal\t1:00\n",
+    "exit": 0,
+    "err_lines": [],
+    "rate_err_lines": [],
+    "stderr_head": ""
+   }
+  },
+  "51_person_summary_rates": {
+   "kind": "person",
+   "ok": true,
+   "why": "",
+   "got": {
+    "stdout": "Lee\t10:00\t2:00\t121000\n*\t10:00\t2:00\t121000\n",
+    "exit": 0,
+    "err_lines": [],
+    "rate_err_lines": [],
+    "stderr_head": ""
+   }
+  },
+  "52_person_validation_whole_file": {
+   "kind": "person",
+   "ok": true,
+   "why": "",
+   "got": {
+    "stdout": "Kim\t2026-03-02\t1:00\nKim\ttotal\t1:00\n",
+    "exit": 1,
+    "err_lines": [
+     3,
+     4
+    ],
+    "rate_err_lines": [],
+    "stderr_head": "line 3: overlaps line 2\nline 4: invalid start '9:00'\n"
+   }
+  },
+  "53_person_exact_match": {
+   "kind": "person",
+   "ok": true,
+   "why": "",
+   "got": {
+    "stdout": "Kim Min\t2026-03-02\t2:00\nKim Min\ttotal\t2:00\n",
+    "exit": 0,
+    "err_lines": [],
+    "rate_err_lines": [],
+    "stderr_head": ""
+   }
+  },
+  "54_summary_with_date_range": {
+   "kind": "summary",
+   "ok": true,
+   "why": "",
+   "got": {
+    "stdout": "Kim\t10:00\t2:00\t110000\n*\t10:00\t2:00\t110000\n",
+    "exit": 0,
+    "err_lines": [],
+    "rate_err_lines": [],
+    "stderr_head": ""
+   }
+  },
+  "55_summary_sort_and_star_last": {
+   "kind": "summary",
+   "ok": true,
+   "why": "",
+   "got": {
+    "stdout": "10ri\t1:00\t0:00\t10000\nKim\t1:00\t0:00\t10000\nkim\t1:00\t0:00\t10000\n*\t3:00\t0:00\t30000\n",
+    "exit": 0,
+    "err_lines": [],
+    "rate_err_lines": [],
+    "stderr_head": ""
+   }
+  },
+  "56_summary_max_rate_long_day": {
+   "kind": "summary",
+   "ok": true,
+   "why": "",
+   "got": {
+    "stdout": "Kim\t59:59\t43:59\t81975000\n*\t59:59\t43:59\t81975000\n",
+    "exit": 0,
+    "err_lines": [],
+    "rate_err_lines": [],
+    "stderr_head": ""
+   }
+  },
+  "57_cli_bad_format": {
+   "kind": "cli",
+   "ok": true,
+   "why": "",
+   "got": {
+    "stdout": "",
+    "exit": 2,
+    "err_lines": [],
+    "rate_err_lines": [],
+    "stderr_head": "timesheet: invalid format 'csv' (daily|summary)\nusage: timesheet [--from DATE] [--to DATE] [--person NAME]... [--rates RATES_FILE] [--format daily|summary] FILE\n"
+   }
+  },
+  "58_cli_duplicate_rates": {
+   "kind": "cli",
+   "ok": true,
+   "why": "",
+   "got": {
+    "stdout": "",
+    "exit": 2,
+    "err_lines": [],
+    "rate_err_lines": [],
+    "stderr_head": "timesheet: option --rates given more than once\nusage: timesheet [--from DATE] [--to DATE] [--person NAME]... [--rates RATES_FILE] [--format daily|summary] FILE\n"
+   }
+  },
+  "59_cli_bad_person_name": {
+   "kind": "cli",
+   "ok": true,
+   "why": "",
+   "got": {
+    "stdout": "",
+    "exit": 2,
+    "err_lines": [],
+    "rate_err_lines": [],
+    "stderr_head": "timesheet: invalid name for --person: 'Kim_1'\nusage: timesheet [--from DATE] [--to DATE] [--person NAME]... [--rates RATES_FILE] [--format daily|summary] FILE\n"
+   }
+  },
+  "60_cli_duplicate_format": {
+   "kind": "cli",
+   "ok": true,
+   "why": "",
+   "got": {
+    "stdout": "",
+    "exit": 2,
+    "err_lines": [],
+    "rate_err_lines": [],
+    "stderr_head": "timesheet: option --format given more than once\nusage: timesheet [--from DATE] [--to DATE] [--person NAME]... [--rates RATES_FILE] [--format daily|summary] FILE\n"
+   }
+  }
+ },
+ "passed": 60,
+ "total": 60
+}

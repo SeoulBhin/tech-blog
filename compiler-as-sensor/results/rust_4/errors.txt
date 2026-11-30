@@ -1,0 +1,58 @@
+### [test 1] $ cd "<scratch>/runs09/rust_4" && sed -i 's|= 9597.08.. → 9597|= 11186.17.. → 11186|; s|\\t9597\\n|\\t1118
+62:    // 10:07 일함 → 초과 2:07. 시급 1001: (480*1001*2 + 127*1001*3)/120 = 11186.17.. → 11186
+test filters_and_clean_exit ... ok
+test usage_errors ... ok
+
+failures:
+
+---- overtime_and_pay_floor stdout ----
+
+thread 'overtime_and_pay_floor' (24740) panicked at tests\cli.rs:66:5:
+assertion `left == right` failed
+  left: "A\t10:07\t2:07\t11186\nb\t0:01\t0:00\t-\n*\t10:08\t2:07\t11186\n"
+ right: "A\t10:07\t2:07\t9597\nb\t0:01\t0:00\t-\n*\t10:08\t2:07\t9597\n"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    overtime_and_pay_floor
+
+test result: FAILED. 6 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.88s
+
+error: test failed, to rerun pass `--test cli`
+    = note: `#[warn(clippy::manual_contains)]` on by default
+
+warning: `timesheet` (bin "timesheet" test) generated 2 warnings (1 duplicate) (run `cargo clippy --fix --bin "timesheet" -p timesheet --tests -- ` to apply 1 suggestion)
+warning: `timesheet` (bin "timesheet") generated 2 warnings (1 duplicate)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.32s
+Shell cwd was reset to <scratch>\runs09\rust_4
+[This command modified 1 file you've previously read: tests\cli.rs. Call Read before editing.]
+
+### [clippy 2] $ cd "<scratch>/runs09/rust_4" && sed -i 's/\\t9597\\n/\\t11186\\n/g' tests/cli.rs && cargo clippy --all-t
+warning: very complex type used. Consider factoring parts into `type` definitions
+   --> src\main.rs:216:24
+    |
+216 |     let mut intervals: HashMap<(String, String), Vec<(u32, u32, usize)>> = HashMap::new();
+    |                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#type_complexity
+--
+warning: using `contains()` instead of `iter().any()` is more efficient
+   --> src\main.rs:295:46
+    |
+295 |             || (!args.persons.is_empty() && !args.persons.iter().any(|p| *p == s.name))
+    |                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: try: `args.persons.contains(&s.name)`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#manual_contains
+--
+warning: `timesheet` (bin "timesheet" test) generated 2 warnings (run `cargo clippy --fix --bin "timesheet" -p timesheet --tests -- ` to apply 1 suggestion)
+warning: `timesheet` (bin "timesheet") generated 2 warnings (2 duplicates)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.12s
+Shell cwd was reset to <scratch>\runs09\rust_4
+[This command modified 1 file you've previously read: tests\cli.rs. Call Read before editing.]
+
+### [test 1] $ cd "<scratch>/runs09/rust_4" && cargo clippy --all-targets 2>&1 | grep -c '^warning'; cargo test 2>&1 | 
+0
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: FAILED. 6 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.83s
+Shell cwd was reset to <scratch>\runs09\rust_4

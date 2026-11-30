@@ -1,0 +1,51 @@
+### [test 1] $ cd "<scratch>/runs09/python_2" && PYTHONUTF8=1 python -m unittest -v 2>&1 | tail -25
+test_overtime_and_pay (test_timesheet.Summary.test_overtime_and_pay) ... FAIL
+
+test_usage_errors (test_timesheet.Usage.test_usage_errors) ... ok
+
+test_bad_lines (test_timesheet.Validation.test_bad_lines) ... ok
+
+test_good_edges (test_timesheet.Validation.test_good_edges) ... ok
+
+test_rejected_line_not_used_for_overlap (test_timesheet.Validation.test_rejected_line_not_used_for_overlap) ... ok
+
+
+
+======================================================================
+
+FAIL: test_overtime_and_pay (test_timesheet.Summary.test_overtime_and_pay)
+
+----------------------------------------------------------------------
+
+Traceback (most recent call last):
+
+  File "<scratch>\runs09\python_2\test_timesheet.py", line 150, in test_overtime_and_pay
+
+    self.assertEqual(out, "A\t11:07\t2:07\t85\nB\t1:00\t0:00\t-\n*\t12:07\t2:07\t85\n")
+
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+AssertionError: 'A\t10:37\t1:37\t79\nB\t1:00\t0:00\t-\n*\t11:37\t1:37\t79\n' != 'A\t11:07\t2:07\t85\nB\t1:00\t0:00\t-\n*\t12:07\t2:07\t85\n'
+
+- A	10:37	1:37	79
+
++ A	11:07	2:07	85
+
+  B	1:00	0:00	-
+
+- *	11:37	1:37	79
+
++ *	12:07	2:07	85
+
+
+
+
+
+----------------------------------------------------------------------
+
+Ran 11 tests in 3.611s
+
+
+
+FAILED (failures=1)
+Shell cwd was reset to <scratch>\runs09\python_2

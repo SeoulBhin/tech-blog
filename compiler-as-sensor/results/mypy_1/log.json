@@ -1,0 +1,82 @@
+{
+ "run": "mypy_1",
+ "init": {
+  "model": "claude-opus-5-5",
+  "permissionMode": "auto",
+  "mcp_servers": [],
+  "plugins": [
+   {
+    "name": "cc-plugin-agents-md",
+    "path": "builtin",
+    "source": "cc-plugin-agents-md@builtin"
+   },
+   {
+    "name": "cc-plugin-telemetry",
+    "path": "builtin",
+    "source": "cc-plugin-telemetry@builtin"
+   },
+   {
+    "name": "cc-plugin-privacy",
+    "path": "builtin",
+    "source": "cc-plugin-privacy@builtin"
+   },
+   {
+    "name": "cc-plugin-plugin-authoring",
+    "path": "builtin",
+    "source": "cc-plugin-plugin-authoring@builtin"
+   }
+  ],
+  "tools": 30,
+  "skills": [
+   "deep-research",
+   "design",
+   "slides",
+   "design-sync",
+   "dataviz",
+   "artifact-diagramming",
+   "whiteboard",
+   "artifact-capabilities",
+   "update-config",
+   "verify",
+   "debug",
+   "code-review",
+   "simplify",
+   "batch",
+   "fewer-permission-prompts",
+   "doctor",
+   "loop",
+   "schedule",
+   "claude-api",
+   "workflow-authoring",
+   "run",
+   "run-skill-generator",
+   "plugin-authoring"
+  ],
+  "claude_code_version": "2.1.327"
+ },
+ "duration_s": 107.4,
+ "turns": 7,
+ "cost_usd": 0.527,
+ "is_error": false,
+ "permission_denials": 0,
+ "tool_calls": 6,
+ "checker_runs": 3,
+ "errors": {},
+ "fix_cycles": {},
+ "outside_access": [],
+ "pip_install": [],
+ "checks": [
+  {
+   "cmd": "cd \"<scratch>/runs09/mypy_1\" && cat CLAUDE.md; python --version;",
+   "found": {}
+  },
+  {
+   "cmd": "cd \"<scratch>/runs09/mypy_1\" && PYTHONUTF8=1 python - <<'EOF'",
+   "found": {}
+  },
+  {
+   "cmd": "cd \"<scratch>/runs09/mypy_1\" && PYTHONUTF8=1 python -m unittest ",
+   "found": {}
+  }
+ ]
+}

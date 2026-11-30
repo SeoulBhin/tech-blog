@@ -1,0 +1,23 @@
+FE
+======================================================================
+ERROR: test_b (test_x.T.test_b)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<dir>", line 4, in test_b
+    def test_b(self): raise ValueError
+                      ^^^^^^^^^^^^^^^^
+ValueError
+
+======================================================================
+FAIL: test_a (test_x.T.test_a)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<dir>", line 3, in test_a
+    def test_a(self): self.assertEqual(1,2)
+                      ~~~~~~~~~~~~~~~~^^^^^
+AssertionError: 1 != 2
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.001s
+
+FAILED (failures=1, errors=1)

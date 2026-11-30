@@ -1,0 +1,13 @@
+From: Account Security <no-reply@secure-verify.example>
+To: =?utf-8?b?7JiI7Iuc656pIOqzoOqwneyEvO2EsA==?= <help@yesilab.example>
+Subject: =?utf-8?b?W+yYiOyLnOueqV0g6rOE7KCV7J20IDI07Iuc6rCEIO2bhCDsoJXsp4A=?=
+ =?utf-8?b?65Cp64uI64uk?=
+Date: Wed, 11 Nov 2026 10:05:00 +0900
+Message-ID: <m14@inbox.yesilab.example>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0
+
+고객님의 계정에서 비정상 로그인이 감지되었습니다.
+24시간 안에 아래 링크에서 본인 인증을 하지 않으면 계정이 정지됩니다.
+http://yesilab-verify.example/login

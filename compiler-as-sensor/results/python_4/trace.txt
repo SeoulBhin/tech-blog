@@ -1,0 +1,12 @@
+  1 Bash   ls -la && cat SPEC.md
+      → (표준 오류와 종료 코드는 위와 같다.) / Shell cwd was reset to <scratch>\runs09
+  2 Bash   cat CLAUDE.md; python --version
+      → Python 3.13.14 / Shell cwd was reset to <scratch>\runs09\python_
+  3 Write  <scratch>\runs09\python_4\timesheet.py
+      → File created successfully at: <scratch>\runs09\python_4\timeshee
+  4 Write  <scratch>\runs09\python_4\test_timesheet.py
+      → File created successfully at: <scratch>\runs09\python_4\test_tim
+  5 Bash   PYTHONUTF8=1 python -m unittest -q 2>&1 | tail -30
+      → OK / Shell cwd was reset to <scratch>\runs09\python_4
+  6 Bash   printf 'date,name,start,end,break\n2026-03-02,Kim,09:00,18:00,60\n2026-03-02, Lee ,22:00,02:00\n2026-03-03,Kim,09:00,12:30\n2026-03-03,Kim,1
+      → exit=2 / Shell cwd was reset to <scratch>\runs09\python_4

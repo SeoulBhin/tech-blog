@@ -1,0 +1,61 @@
+### [test 1] $ cd "<scratch>/runs09/python_3" && PYTHONUTF8=1 python -m unittest -v 2>&1 | tail -30
+test_overlap_rules (test_timesheet.TimesheetTest.test_overlap_rules) ... ok
+
+test_overtime_and_pay (test_timesheet.TimesheetTest.test_overtime_and_pay) ... ok
+
+test_person_not_trimmed (test_timesheet.TimesheetTest.test_person_not_trimmed) ... ok
+
+test_rates_errors (test_timesheet.TimesheetTest.test_rates_errors) ... FAIL
+
+test_summary_no_rates (test_timesheet.TimesheetTest.test_summary_no_rates) ... ok
+
+test_usage_errors (test_timesheet.TimesheetTest.test_usage_errors) ... ok
+
+test_validation_errors (test_timesheet.TimesheetTest.test_validation_errors) ... ok
+
+
+
+======================================================================
+
+FAIL: test_rates_errors (test_timesheet.TimesheetTest.test_rates_errors)
+
+----------------------------------------------------------------------
+
+Traceback (most recent call last):
+
+  File "<scratch>\runs09\python_3\test_timesheet.py", line 160, in test_rates_errors
+
+    self.assertEqual(out, "A\t1:00\t0:00\t10\n*\t1:00\t0:00\t10\n")
+
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+AssertionError: 'A\t1:00\t0:00\t600\n*\t1:00\t0:00\t600\n' != 'A\t1:00\t0:00\t10\n*\t1:00\t0:00\t10\n'
+
+- A	1:00	0:00	600
+
+?  	    	    	^^
+
++ A	1:00	0:00	10
+
+?  	    	    	^
+
+- *	1:00	0:00	600
+
+?  	    	    	^^
+
++ *	1:00	0:00	10
+
+?  	    	    	^
+
+
+
+
+
+----------------------------------------------------------------------
+
+Ran 12 tests in 2.258s
+
+
+
+FAILED (failures=1)
+Shell cwd was reset to <scratch>\runs09\python_3
